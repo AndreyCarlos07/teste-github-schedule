@@ -1,0 +1,17 @@
+name: Teste Schedule Private Public
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Testar agendamento
+        run: |
+          echo "Schedule funcionando"
+          echo "Evento: ${{ github.event_name }}"
+          TZ=America/Bahia date
