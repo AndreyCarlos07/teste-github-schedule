@@ -2,7 +2,8 @@ name: Teste Schedule Private Public
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "17 * * * *"
+    - cron: "47 * * * *"
   workflow_dispatch:
 
 jobs:
@@ -14,4 +15,8 @@ jobs:
         run: |
           echo "Schedule funcionando"
           echo "Evento: ${{ github.event_name }}"
+          echo "Cron: ${{ github.event.schedule }}"
+          echo "Horario UTC:"
+          date -u
+          echo "Horario Salvador:"
           TZ=America/Bahia date
